@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topo">
+  <h1>💰 Meu Bolso</h1>
+  <p>Controle suas finanças</p>
+</header>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div id="login-box" class="card">
+      <h2>Login</h2>
+      <input type="email" id="email" placeholder="Seu e-mail">
+      <input type="password" id="senha" placeholder="Sua senha">
+      <button onclick="login()">Entrar</button>
+      <p>Não tem conta? <a href="#" onclick="mostrarCadastro()">Criar conta</a></p>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="cadastro-box" class="card" style="display: none;">
+      <h2>Criar Conta</h2>
+      <input type="text" id="nome-cadastro" placeholder="Seu nome">
+      <input type="email" id="email-cadastro" placeholder="Seu e-mail">
+      <input type="password" id="senha-cadastro" placeholder="Crie uma senha">
+      <button onclick="cadastrar()">Cadastrar</button>
+      <p>Já tem conta? <a href="#" onclick="mostrarLogin()">Fazer login</a></p>
+    </div>
+
+    <!-- APP -->
+    <div id="app-box" style="display: none;">
+      <div class="card">
+        <h2>Olá, <span id="nome-usuario"></span>! <button class="sair" onclick="sair()">Sair</button></h2>
+        <div class="resumo">
+          <div class="resumo-item entradas">
+            <span>Entradas</span>
+            <strong id="total-entradas">R$ 0,00</strong>
+          </div>
+          <div class="resumo-item saidas">
+            <span>Saídas</span>
+            <strong id="total-saidas">R$ 0,00</strong>
+          </div>
+          <div class="resumo-item saldo">
+            <span>Saldo</span>
+            <strong id="saldo">R$ 0,00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nova Transação</h2>
+        <input type="text" id="descricao" placeholder="Descrição (ex: Salário, Mercado)">
+        <input type="number" id="valor" placeholder="Valor (ex: 150.50)">
+        <select id="tipo">
+          <option value="entrada">Entrada 💚</option>
+          <option value="saida">Saída ❤️</option>
+        </select>
+        <button onclick="adicionarTransacao()">Adicionar</button>
+<button onclick="limparTudo()" style="background: #ef4444; margin-top: 10px;">🗑️ Limpar Tudo</button>
+</div>
+      <div class="card">
+        <h2>Minhas Transações</h2>
+        <div class="colunas-transacoes">
+  <div class="coluna coluna-entrada">
+    <h3>🟢 Entradas</h3>
+    <ul id="lista-entradas"></ul>
+    <p id="total-entradas"></p>
+  </div>
+
+  <div class="coluna coluna-saida">
+    <h3>🔴 Saídas</h3>
+    <ul id="lista-saidas"></ul>
+    <p id="total-saidas"></p>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
