@@ -1,4 +1,4 @@
-const API = 'http://localhost:3001';
+const API = 'https://api-financeiro-production-d02a1562.up.railway.app'
 
 function mostrarCadastro() {
   document.getElementById('login-box').style.display = 'none';
